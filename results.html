@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Natijalar — OnlineImtihon</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header-inner">
+      <div class="logo">
+        <a href="index.html" style="text-decoration:none;display:flex;align-items:center;gap:8px">
+          <span class="logo-icon">🎓</span>
+          <span class="logo-text">OnlineImtihon</span>
+        </a>
+      </div>
+      <nav class="nav">
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="exam.html" class="nav-link">Imtihonlar</a>
+        <a href="results.html" class="nav-link active">Natijalar</a>
+        <a href="login.html" class="nav-link logout">Chiqish</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container results-main">
+    <h1 class="page-title">📊 Natijalar tarixi</h1>
+
+    <div class="results-filters">
+      <input type="text" id="searchInput" placeholder="🔍 Qidirish..." oninput="filterResults()" />
+      <select id="subjectFilter" onchange="filterResults()">
+        <option value="">Barcha fanlar</option>
+        <option>Matematika</option>
+        <option>Fizika</option>
+        <option>Tarix</option>
+        <option>Ingliz tili</option>
+        <option>Kimyo</option>
+      </select>
+      <select id="gradeFilter" onchange="filterResults()">
+        <option value="">Barcha baholar</option>
+        <option value="A'lo">A'lo</option>
+        <option value="Yaxshi">Yaxshi</option>
+        <option value="Qoniqarli">Qoniqarli</option>
+      </select>
+    </div>
+
+    <div class="results-summary">
+      <div class="rs-item"><span>Jami imtihonlar</span><strong>12</strong></div>
+      <div class="rs-item"><span>O'rtacha ball</span><strong>87%</strong></div>
+      <div class="rs-item"><span>A'lo baholar</span><strong>5</strong></div>
+      <div class="rs-item"><span>Eng yuqori ball</span><strong>98%</strong></div>
+    </div>
+
+    <table class="results-table full" id="resultsTable">
+      <thead>
+        <tr>
+          <th>#</th><th>Fan</th><th>Imtihon nomi</th><th>Savol soni</th>
+          <th>To'g'ri</th><th>Ball</th><th>Baho</th><th>Vaqt</th><th>Sana</th>
+        </tr>
+      </thead>
+      <tbody id="resultsBody">
+        <tr data-subj="Matematika" data-grade="A'lo">
+          <td>1</td><td><span class="exam-subj math">Matematika</span></td>
+          <td>Geometriya</td><td>20</td><td>18</td><td>92%</td>
+          <td><span class="grade a">A'lo</span></td><td>38 daq</td><td>20.11.2024</td>
+        </tr>
+        <tr data-subj="Fizika" data-grade="Yaxshi">
+          <td>2</td><td><span class="exam-subj phys">Fizika</span></td>
+          <td>Optika</td><td>25</td><td>19</td><td>78%</td>
+          <td><span class="grade b">Yaxshi</span></td><td>55 daq</td><td>15.11.2024</td>
+        </tr>
+        <tr data-subj="Tarix" data-grade="A'lo">
+          <td>3</td><td><span class="exam-subj hist">Tarix</span></td>
+          <td>Jahon tarixi</td><td>30</td><td>26</td><td>87%</td>
+          <td><span class="grade a">A'lo</span></td><td>42 daq</td><td>10.11.2024</td>
+        </tr>
+        <tr data-subj="Matematika" data-grade="A'lo">
+          <td>4</td><td><span class="exam-subj math">Matematika</span></td>
+          <td>Algebra — 1</td><td>20</td><td>20</td><td>100%</td>
+          <td><span class="grade a">A'lo</span></td><td>28 daq</td><td>05.11.2024</td>
+        </tr>
+        <tr data-subj="Ingliz tili" data-grade="Yaxshi">
+          <td>5</td><td><span class="exam-subj eng">Ingliz tili</span></td>
+          <td>Grammar B1</td><td>40</td><td>32</td><td>80%</td>
+          <td><span class="grade b">Yaxshi</span></td><td>82 daq</td><td>01.11.2024</td>
+        </tr>
+        <tr data-subj="Fizika" data-grade="Qoniqarli">
+          <td>6</td><td><span class="exam-subj phys">Fizika</span></td>
+          <td>Termodinamika</td><td>25</td><td>16</td><td>65%</td>
+          <td><span class="grade c">Qoniqarli</span></td><td>58 daq</td><td>28.10.2024</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="results-chart-section">
+      <h2>Ball dinamikasi</h2>
+      <div class="chart-wrap">
+        <canvas id="lineChart" width="700" height="200"></canvas>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function filterResults() {
+      const search = document.getElementById('searchInput').value.toLowerCase();
+      const subj = document.getElementById('subjectFilter').value;
+      const grade = document.getElementById('gradeFilter').value;
+      document.querySelectorAll('#resultsBody tr').forEach(row => {
+        const text = row.textContent.toLowerCase();
+        const rowSubj = row.dataset.subj;
+        const rowGrade = row.dataset.grade;
+        const ok = (!search || text.includes(search)) &&
+                   (!subj || rowSubj === subj) &&
+                   (!grade || rowGrade === grade);
+        row.style.display = ok ? '' : 'none';
+      });
+    }
+
+    // Simple bar chart
+    const canvas = document.getElementById('lineChart');
+    const ctx = canvas.getContext('2d');
+    const scores = [100, 80, 65, 87, 78, 92];
+    const labels = ['Alg.', 'Eng.', 'Fizika', 'Tarix', 'Optika', 'Geo.'];
+    const barW = 80, gap = 20, startX = 40, baseY = 180;
+    ctx.fillStyle = '#f0f4ff';
+    ctx.fillRect(0, 0, 700, 200);
+    scores.forEach((s, i) => {
+      const h = (s / 100) * 150;
+      const x = startX + i * (barW + gap);
+      const color = s >= 90 ? '#2196F3' : s >= 75 ? '#4CAF50' : '#FF9800';
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.roundRect(x, baseY - h, barW, h, 6);
+      ctx.fill();
+      ctx.fillStyle = '#333';
+      ctx.font = '13px Inter';
+      ctx.fillText(labels[i], x + 14, baseY + 18);
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 13px Inter';
+      ctx.fillText(s + '%', x + 18, baseY - h + 18);
+    });
+  </script>
+  <script src="main.js"></script>
+</body>
+</html>

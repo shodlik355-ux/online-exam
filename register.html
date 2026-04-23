@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ro'yxatdan o'tish — OnlineImtihon</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="auth-page">
+
+  <header class="header">
+    <div class="container header-inner">
+      <div class="logo">
+        <a href="index.html" style="text-decoration:none;display:flex;align-items:center;gap:8px">
+          <span class="logo-icon">🎓</span>
+          <span class="logo-text">OnlineImtihon</span>
+        </a>
+      </div>
+      <nav class="nav">
+        <a href="index.html" class="nav-link">Bosh sahifa</a>
+        <a href="login.html" class="nav-link">Kirish</a>
+        <a href="register.html" class="nav-link active">Ro'yxatdan o'tish</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <div class="auth-card">
+      <div class="auth-logo">📝</div>
+      <h2 class="auth-title">Ro'yxatdan o'tish</h2>
+      <p class="auth-sub">Yangi hisob yarating</p>
+
+      <form id="registerForm" class="auth-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Ism</label>
+            <input type="text" id="fname" placeholder="Islom" required />
+          </div>
+          <div class="form-group">
+            <label>Familiya</label>
+            <input type="text" id="lname" placeholder="Karimov" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Elektron pochta</label>
+          <input type="email" id="regEmail" placeholder="misol@gmail.com" required />
+        </div>
+        <div class="form-group">
+          <label>Fan / Yo'nalish</label>
+          <select id="subject">
+            <option value="">Tanlang...</option>
+            <option>Matematika</option>
+            <option>Fizika</option>
+            <option>Kimyo</option>
+            <option>Biologiya</option>
+            <option>Tarix</option>
+            <option>Ona tili</option>
+            <option>Ingliz tili</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Parol</label>
+          <input type="password" id="regPw" placeholder="Kamida 8 belgi" required />
+          <span class="toggle-pw" onclick="togglePw('regPw')">👁</span>
+        </div>
+        <div class="form-group">
+          <label>Parolni tasdiqlang</label>
+          <input type="password" id="regPw2" placeholder="Parolni qayta kiriting" required />
+        </div>
+        <div class="form-check">
+          <label><input type="checkbox" required /> Foydalanish shartlariga roziman</label>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Ro'yxatdan o'tish</button>
+        <div id="regMsg" class="auth-msg"></div>
+      </form>
+
+      <p class="auth-switch">Hisobingiz bormi? <a href="login.html">Tizimga kiring</a></p>
+    </div>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>

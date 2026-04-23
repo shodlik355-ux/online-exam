@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Panel — OnlineImtihon</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="admin-logo">🎓 Admin</div>
+      <nav class="admin-nav">
+        <a href="admin.html" class="an-link active">📊 Dashboard</a>
+        <a href="#" class="an-link">👥 Foydalanuvchilar</a>
+        <a href="#" class="an-link">📋 Imtihonlar</a>
+        <a href="#" class="an-link">❓ Savollar</a>
+        <a href="#" class="an-link">📈 Hisobotlar</a>
+        <a href="#" class="an-link">⚙️ Sozlamalar</a>
+        <a href="login.html" class="an-link logout-link">🚪 Chiqish</a>
+      </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <h1>Admin Dashboard</h1>
+        <span class="admin-user">👤 Administrator</span>
+      </div>
+
+      <!-- Stats Cards -->
+      <div class="admin-stats">
+        <div class="as-card blue"><div class="as-num">5,248</div><div class="as-label">Jami foydalanuvchilar</div><span class="as-icon">👥</span></div>
+        <div class="as-card green"><div class="as-num">187</div><div class="as-label">Aktiv imtihonlar</div><span class="as-icon">📋</span></div>
+        <div class="as-card orange"><div class="as-num">2,104</div><div class="as-label">Bugungi sessiyalar</div><span class="as-icon">📊</span></div>
+        <div class="as-card purple"><div class="as-num">4,521</div><div class="as-label">Jami savollar</div><span class="as-icon">❓</span></div>
+      </div>
+
+      <!-- Users table -->
+      <section class="admin-section">
+        <div class="section-head">
+          <h2>So'nggi foydalanuvchilar</h2>
+          <button class="btn btn-primary btn-sm">+ Yangi qo'shish</button>
+        </div>
+        <table class="results-table full">
+          <thead>
+            <tr><th>ID</th><th>Ism Familiya</th><th>Email</th><th>Fan</th><th>Imtihonlar</th><th>Status</th><th>Amallar</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>#001</td><td>Islom Karimov</td><td>islom@gmail.com</td>
+              <td>Matematika</td><td>12</td>
+              <td><span class="status-badge active">Aktiv</span></td>
+              <td><button class="btn-icon">✏️</button><button class="btn-icon">🗑️</button></td>
+            </tr>
+            <tr>
+              <td>#002</td><td>Malika Yusupova</td><td>malika@mail.ru</td>
+              <td>Fizika</td><td>8</td>
+              <td><span class="status-badge active">Aktiv</span></td>
+              <td><button class="btn-icon">✏️</button><button class="btn-icon">🗑️</button></td>
+            </tr>
+            <tr>
+              <td>#003</td><td>Sardor Hasanov</td><td>sardor@yandex.ru</td>
+              <td>Tarix</td><td>15</td>
+              <td><span class="status-badge inactive">Nofaol</span></td>
+              <td><button class="btn-icon">✏️</button><button class="btn-icon">🗑️</button></td>
+            </tr>
+            <tr>
+              <td>#004</td><td>Nilufar Rahimova</td><td>nilufar@gmail.com</td>
+              <td>Ingliz tili</td><td>21</td>
+              <td><span class="status-badge active">Aktiv</span></td>
+              <td><button class="btn-icon">✏️</button><button class="btn-icon">🗑️</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Add Question Form -->
+      <section class="admin-section">
+        <h2>Yangi savol qo'shish</h2>
+        <form class="admin-form" onsubmit="addQuestion(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Fan</label>
+              <select><option>Matematika</option><option>Fizika</option><option>Tarix</option></select>
+            </div>
+            <div class="form-group">
+              <label>Qiyinlik darajasi</label>
+              <select><option>Oson</option><option>O'rta</option><option>Qiyin</option></select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Savol matni</label>
+            <textarea rows="3" placeholder="Savolni kiriting..."></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>A variant</label><input type="text" placeholder="1-javob"/></div>
+            <div class="form-group"><label>B variant</label><input type="text" placeholder="2-javob"/></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>C variant</label><input type="text" placeholder="3-javob"/></div>
+            <div class="form-group"><label>D variant</label><input type="text" placeholder="4-javob"/></div>
+          </div>
+          <div class="form-group">
+            <label>To'g'ri javob</label>
+            <select><option>A</option><option>B</option><option>C</option><option>D</option></select>
+          </div>
+          <button type="submit" class="btn btn-primary">✅ Savolni saqlash</button>
+          <div id="addMsg" class="auth-msg"></div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function addQuestion(e) {
+      e.preventDefault();
+      const msg = document.getElementById('addMsg');
+      msg.textContent = '✅ Savol muvaffaqiyatli saqlandi!';
+      msg.style.color = '#2e7d32';
+      setTimeout(() => msg.textContent = '', 3000);
+    }
+  </script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard — OnlineImtihon</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header-inner">
+      <div class="logo">
+        <a href="index.html" style="text-decoration:none;display:flex;align-items:center;gap:8px">
+          <span class="logo-icon">🎓</span>
+          <span class="logo-text">OnlineImtihon</span>
+        </a>
+      </div>
+      <nav class="nav">
+        <a href="dashboard.html" class="nav-link active">Dashboard</a>
+        <a href="exam.html" class="nav-link">Imtihonlar</a>
+        <a href="results.html" class="nav-link">Natijalar</a>
+        <span class="nav-user">👤 Islom K.</span>
+        <a href="login.html" class="nav-link logout">Chiqish</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="dashboard-main">
+    <div class="container">
+      <div class="dash-welcome">
+        <h1>Xush kelibsiz, <span class="accent">Islom!</span></h1>
+        <p>Bugungi vazifalaringizni ko'ring va yangi imtihon boshlang.</p>
+      </div>
+
+      <!-- Stats -->
+      <div class="dash-stats">
+        <div class="ds-card">
+          <span class="ds-icon">📝</span>
+          <div>
+            <div class="ds-num">12</div>
+            <div class="ds-label">Topshirilgan imtihonlar</div>
+          </div>
+        </div>
+        <div class="ds-card">
+          <span class="ds-icon">✅</span>
+          <div>
+            <div class="ds-num">87%</div>
+            <div class="ds-label">O'rtacha ball</div>
+          </div>
+        </div>
+        <div class="ds-card">
+          <span class="ds-icon">🏆</span>
+          <div>
+            <div class="ds-num">3</div>
+            <div class="ds-label">A'lo baholar</div>
+          </div>
+        </div>
+        <div class="ds-card">
+          <span class="ds-icon">⏳</span>
+          <div>
+            <div class="ds-num">2</div>
+            <div class="ds-label">Kutilayotgan</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Available Exams -->
+      <section class="dash-section">
+        <h2>Mavjud imtihonlar</h2>
+        <div class="exam-list">
+          <div class="exam-item">
+            <div class="exam-info">
+              <span class="exam-subj math">Matematika</span>
+              <h3>Algebra — 1-bo'lim</h3>
+              <p>20 savol • 45 daqiqa • Oson daraja</p>
+            </div>
+            <a href="exam.html" class="btn btn-primary">Boshlash</a>
+          </div>
+          <div class="exam-item">
+            <div class="exam-info">
+              <span class="exam-subj phys">Fizika</span>
+              <h3>Mexanika asoslari</h3>
+              <p>25 savol • 60 daqiqa • O'rta daraja</p>
+            </div>
+            <a href="exam.html" class="btn btn-outline">Boshlash</a>
+          </div>
+          <div class="exam-item">
+            <div class="exam-info">
+              <span class="exam-subj hist">Tarix</span>
+              <h3>O'zbekiston tarixi</h3>
+              <p>30 savol • 50 daqiqa • O'rta daraja</p>
+            </div>
+            <a href="exam.html" class="btn btn-outline">Boshlash</a>
+          </div>
+          <div class="exam-item">
+            <div class="exam-info">
+              <span class="exam-subj eng">Ingliz tili</span>
+              <h3>Grammar Test — B1</h3>
+              <p>40 savol • 90 daqiqa • Qiyin daraja</p>
+            </div>
+            <a href="exam.html" class="btn btn-outline">Boshlash</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent Results -->
+      <section class="dash-section">
+        <h2>So'nggi natijalar</h2>
+        <table class="results-table">
+          <thead>
+            <tr><th>Fan</th><th>Imtihon</th><th>Ball</th><th>Baho</th><th>Sana</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Matematika</td><td>Geometriya</td><td>92/100</td><td class="grade a">A'lo</td><td>20.11.2024</td></tr>
+            <tr><td>Fizika</td><td>Optika</td><td>78/100</td><td class="grade b">Yaxshi</td><td>15.11.2024</td></tr>
+            <tr><td>Tarix</td><td>Jahon tarixi</td><td>85/100</td><td class="grade a">A'lo</td><td>10.11.2024</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>
